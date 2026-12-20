@@ -3,16 +3,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>GLADIADOR Apps</title>
-<meta name="theme-color" content="#0B0B10">
+<meta name="theme-color" content="#0D0F12">
 <meta name="description" content="Apps para Android feitos por GLADIADOR. Baixe o LYRIX, música sem anúncios, com letras e modo offline.">
 <meta property="og:title" content="GLADIADOR Apps">
 <meta property="og:description" content="Apps para Android, grátis. Baixe o LYRIX: música sem anúncios, com letras e modo offline.">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%238C6CFF'/%3E%3Cstop offset='1' stop-color='%23FF4F8B'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='url(%23g)'/%3E%3Ctext x='32' y='45' font-family='Arial' font-weight='900' font-size='36' fill='white' text-anchor='middle'%3EG%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23E2B55A'/%3E%3Cpath d='M32 12 16 18v12c0 10 7 18.6 16 22 9-3.4 16-12 16-22V18z' fill='none' stroke='%2314110A' stroke-width='4' stroke-linejoin='round'/%3E%3Cpath d='M32 22v20M25 29h14' stroke='%2314110A' stroke-width='4'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#0B0B10;--fg:#F4F2FF;--mut:#A7A3BF;--card:#17161F;--line:rgba(255,255,255,.08);--acc:#A68BFF;--v:#8C6CFF;--p:#FF4F8B;--grad:linear-gradient(135deg,#8C6CFF,#FF4F8B)}
+:root{color-scheme:dark;--bg:#0D0F12;--fg:#F2F0EA;--mut:#9AA0A8;--card:#171A1F;--line:rgba(255,255,255,.08);--acc:#E2B55A;--gold:linear-gradient(135deg,#F6DC95,#C8902F)}
 *{box-sizing:border-box;min-width:0;margin:0;padding:0}
 html{scroll-padding-top:20px}
 body{background:var(--bg);color:var(--fg);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
@@ -22,21 +22,21 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 svg{display:block}
 main{max-width:720px;margin:0 auto;padding-bottom:96px}
 .hdr{display:flex;align-items:center;gap:12px;padding:20px 20px 16px}
-.logo{width:42px;height:42px;border-radius:13px;background:var(--grad);display:grid;place-items:center;color:#fff;font-weight:900;font-size:21px;flex:none}
-.brand{font-weight:800;font-size:20px;letter-spacing:-.3px;line-height:1.2}
-.brand small{display:block;font-size:12px;font-weight:500;color:var(--mut);letter-spacing:0}
+.logo{width:42px;height:42px;border-radius:13px;background:var(--gold);display:grid;place-items:center;color:#14110A;flex:none}
+.brand{font:900 19px/1.2 Cinzel,serif;letter-spacing:.5px}
+.brand small{display:block;font:500 12px Inter,sans-serif;color:var(--mut);letter-spacing:0}
 .search{margin:0 20px 16px;height:48px;border-radius:16px;background:var(--card);display:flex;align-items:center;gap:10px;padding:0 16px;color:var(--mut);border:1px solid var(--line)}
 .search input{flex:1;background:none;border:0;color:var(--fg);font:16px Inter,sans-serif;outline:none;height:100%}
 .search input::placeholder{color:var(--mut)}
 .chips{display:flex;gap:8px;padding:0 20px 18px;overflow-x:auto;scrollbar-width:none}
 .chip{padding:10px 16px;border-radius:999px;font-size:14px;font-weight:600;background:var(--card);border:1px solid var(--line);white-space:nowrap;min-height:44px;flex:none}
-.chip[aria-pressed=true]{background:var(--acc);color:#fff;border-color:transparent}
-.banner{display:block;margin:0 20px 24px;min-height:190px;border-radius:22px;background:linear-gradient(135deg,#8C6CFF 0%,#C35BD6 55%,#FF4F8B 100%);position:relative;overflow:hidden;color:#fff;padding:20px}
-.banner .tag{font-size:12px;font-weight:700;opacity:.85}
+.chip[aria-pressed=true]{background:var(--acc);color:#14110A;border-color:transparent}
+.banner{display:block;margin:0 20px 24px;min-height:190px;border-radius:22px;background:radial-gradient(120% 90% at 100% 0%,rgba(226,181,90,.22),transparent 60%),#15181D;border:1px solid rgba(226,181,90,.35);position:relative;overflow:hidden;color:var(--fg);padding:20px}
+.banner .tag{font-size:12px;font-weight:700;color:var(--acc)}
 .banner h2{font-size:34px;font-weight:900;margin-top:4px;letter-spacing:-.8px;line-height:1.05}
-.banner p{font-size:14px;opacity:.92;margin-top:6px;max-width:210px;line-height:1.4}
-.banner .go{display:inline-block;margin-top:16px;background:#fff;color:#111;font-weight:800;font-size:14px;padding:11px 18px;border-radius:999px}
-.banner .art{position:absolute;right:-20px;top:22px;width:160px;height:160px;border-radius:36px;transform:rotate(-12deg);background:rgba(255,255,255,.15);display:grid;place-items:center}
+.banner p{font-size:14px;color:var(--mut);margin-top:6px;max-width:210px;line-height:1.4}
+.banner .go{display:inline-block;margin-top:16px;background:var(--gold);color:#14110A;font-weight:800;font-size:14px;padding:11px 18px;border-radius:999px}
+.banner .art{position:absolute;right:-16px;top:24px;width:150px;height:150px;border-radius:36px;transform:rotate(-10deg);background:linear-gradient(135deg,#8C6CFF,#FF4F8B);box-shadow:0 20px 40px rgba(0,0,0,.5);display:grid;place-items:center}
 .sec{display:flex;justify-content:space-between;align-items:baseline;padding:0 20px 8px}
 .sec h3{font-size:18px;font-weight:800}
 .sec span{font-size:13px;color:var(--mut)}
@@ -46,11 +46,11 @@ a.row:hover{background:rgba(255,255,255,.03)}
 .row .t{flex:1}
 .row .n{font-weight:700;font-size:16px}
 .row .m{font-size:13px;color:var(--mut);margin-top:2px}
-.get{padding:9px 18px;border-radius:999px;font-weight:800;font-size:14px;background:rgba(140,108,255,.18);color:#C9B8FF}
+.get{padding:9px 18px;border-radius:999px;font-weight:800;font-size:14px;background:rgba(226,181,90,.14);color:#F0CF83}
 .soon{padding:9px 14px;border-radius:999px;font-weight:700;font-size:13px;border:1.5px solid var(--line);color:var(--mut)}
 .empty{padding:24px 20px;color:var(--mut);font-size:14px}
 .more{margin:12px 20px 0;padding:16px;border-radius:16px;border:1.5px dashed var(--line);color:var(--mut);font-size:14px;text-align:center}
-.tab{position:fixed;bottom:0;left:0;right:0;height:72px;background:rgba(11,11,16,.92);border-top:1px solid var(--line);display:flex;justify-content:center;gap:clamp(24px,10vw,80px);padding:10px 0 calc(10px + env(safe-area-inset-bottom));font-size:12px;font-weight:600;color:var(--mut);backdrop-filter:blur(12px);z-index:5}
+.tab{position:fixed;bottom:0;left:0;right:0;height:72px;background:rgba(13,15,18,.94);border-top:1px solid var(--line);display:flex;justify-content:center;gap:clamp(24px,10vw,80px);padding:10px 0 calc(10px + env(safe-area-inset-bottom));font-size:12px;font-weight:600;color:var(--mut);backdrop-filter:blur(12px);z-index:5}
 .tab a{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:64px}
 .tab a.on{color:var(--acc)}
 .top{display:flex;justify-content:space-between;padding:16px 20px 8px}
@@ -65,7 +65,7 @@ a.row:hover{background:rgba(255,255,255,.03)}
 .stats div:last-child{border:none}
 .stats b{display:block;font-size:16px;font-weight:800}
 .stats small{font-size:12px;color:var(--mut)}
-.dl{margin:0 20px 10px;min-height:56px;border-radius:16px;background:linear-gradient(90deg,#8C6CFF,#FF4F8B);color:#fff;font-weight:800;font-size:18px;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 10px 30px rgba(255,79,139,.3)}
+.dl{margin:0 20px 10px;min-height:56px;border-radius:16px;background:var(--gold);color:#14110A;font-weight:800;font-size:18px;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 10px 30px rgba(226,181,90,.25)}
 .note{font-size:13px;color:var(--mut);text-align:center;margin-bottom:22px;padding:0 20px}
 .shots{display:flex;gap:12px;padding:0 20px 6px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:20px;scrollbar-width:none}
 .shot{width:150px;height:280px;flex:none;border-radius:20px;position:relative;overflow:hidden;border:1px solid var(--line);scroll-snap-align:start;color:#fff}
@@ -78,18 +78,16 @@ a.row:hover{background:rgba(255,255,255,.03)}
 .feat span{font-size:13px;font-weight:600;padding:7px 12px;border-radius:999px;background:var(--card);border:1px solid var(--line)}
 .steps{list-style:none;counter-reset:s;display:grid;gap:10px}
 .steps li{counter-increment:s;display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:15px;color:var(--fg)}
-.steps li::before{content:counter(s);flex:none;width:26px;height:26px;border-radius:50%;background:var(--grad);display:grid;place-items:center;font-weight:800;font-size:13px;color:#fff}
+.steps li::before{content:counter(s);flex:none;width:26px;height:26px;border-radius:50%;background:var(--gold);display:grid;place-items:center;font-weight:800;font-size:13px;color:#14110A}
 .foot{text-align:center;color:var(--mut);font-size:13px;padding:8px 20px 20px}
-.shine{background:linear-gradient(90deg,#fff 0%,#C9B8FF 25%,#FF8FB5 50%,#C9B8FF 75%,#fff 100%);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 10px rgba(166,139,255,.45))}
+.shine{background:linear-gradient(100deg,#C8902F 0%,#F6DC95 20%,#FFF6DA 28%,#F6DC95 36%,#C8902F 60%,#C8902F 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero .dev.shine{color:transparent}
-.neon{text-shadow:0 0 6px rgba(255,255,255,.7),0 0 18px rgba(255,79,139,.8),0 0 36px rgba(140,108,255,.7)}
 .split span{display:inline-block}
 @media(prefers-reduced-motion:no-preference){
-.shine{animation:shine 6s linear infinite}
-@keyframes shine{to{background-position:-300% 0}}
-.split span{opacity:0;transform:translateY(.5em) scale(.8);animation:rise .55s cubic-bezier(.2,.9,.3,1.3) forwards,flick 4s 1.2s ease-in-out infinite}
+.shine{animation:shine 5s ease-in-out infinite}
+@keyframes shine{0%{background-position:100% 0}60%,100%{background-position:-150% 0}}
+.split span{opacity:0;transform:translateY(.5em) scale(.8);animation:rise .5s ease-out forwards}
 @keyframes rise{to{opacity:1;transform:none}}
-@keyframes flick{0%,100%{text-shadow:0 0 6px rgba(255,255,255,.7),0 0 18px rgba(255,79,139,.8),0 0 36px rgba(140,108,255,.7)}50%{text-shadow:0 0 4px rgba(255,255,255,.5),0 0 10px rgba(255,79,139,.5),0 0 22px rgba(140,108,255,.4)}}
 }
 [hidden]{display:none!important}
 @media(prefers-reduced-motion:no-preference){.ic,.banner,.dl{transition:transform .15s}.banner:active,.dl:active{transform:scale(.98)}}
@@ -97,10 +95,10 @@ a.row:hover{background:rgba(255,255,255,.03)}
 <body>
 <main>
 <section id="v-home">
-  <div class="hdr"><div class="logo">G</div><div class="brand"><span class="shine">GLADIADOR Apps</span><small>apps feitos por mim, grátis</small></div></div>
+  <div class="hdr"><div class="logo"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#14110A" stroke-width="2.2" stroke-linejoin="round"><path d="M12 2 4 5v6c0 5 3.4 9.3 8 11 4.6-1.7 8-6 8-11V5z"/><path d="M12 7v10M8.5 10.5h7"/></svg></div><div class="brand"><span class="shine">GLADIADOR Apps</span><small>apps feitos por mim, grátis</small></div></div>
   <label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Buscar apps…" aria-label="Buscar apps"></label>
   <div class="chips" id="chips"></div>
-  <a class="banner" href="#lyrix"><div class="tag">Destaque</div><h2 class="neon split">LYRIX</h2><p>Música sem anúncios, com letras e modo offline</p><span class="go">Baixar grátis</span><div class="art" id="bart"></div></a>
+  <a class="banner" href="#lyrix"><div class="tag">Destaque</div><h2 class="split">LYRIX</h2><p>Música sem anúncios, com letras e modo offline</p><span class="go">Baixar grátis</span><div class="art" id="bart"></div></a>
   <div class="sec"><h3>Todos os apps</h3><span id="count"></span></div>
   <div id="list"></div>
   <div class="more">Mais apps em breve por aqui</div>
@@ -143,7 +141,7 @@ const shots=[
  ["linear-gradient(160deg,#5b46c9,#0B0B10 70%)",`<div style="padding:26px 14px 0;font:800 13px Inter">Biblioteca</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px 14px">${["#8C6CFF","#FF4F8B","#2BD66B","#FFB547"].map(c=>`<i style="height:54px;border-radius:9px;background:${c}"></i>`).join("")}</div>`,"Biblioteca"]];
 const drawApp=a=>{
  $("v-app").innerHTML=`<div class="top"><a class="ibtn" href="#" aria-label="Voltar">${S(I.back,20)}</a><button class="ibtn" id="sh" aria-label="Copiar link">${S(I.share,18)}</button></div>
- <div class="hero">${icon(a,100)}<div><h1 class="neon split">${esc(a.name)}</h1><div class="dev shine" style="display:inline-block">GLADIADOR Apps</div><div class="cat">${esc(a.cat)} · Android · grátis</div></div></div>
+ <div class="hero">${icon(a,100)}<div><h1 class="split">${esc(a.name)}</h1><div class="dev shine" style="display:inline-block">GLADIADOR Apps</div><div class="cat">${esc(a.cat)} · Android · grátis</div></div></div>
  <div class="stats"><div><b>Grátis</b><small>preço</small></div><div><b>${esc(a.ver)}</b><small>versão</small></div><div><b>${esc(a.size)}</b><small>tamanho</small></div><div><b>Sem</b><small>anúncios</small></div></div>
  <a class="dl" href="${esc(a.download)}" target="_blank" rel="noopener">${S(I.dl,20)}Baixar APK</a>
  <p class="note">${esc(a.android)} · arquivo direto do GitHub</p>
@@ -154,7 +152,7 @@ const drawApp=a=>{
  $("sh").onclick=async()=>{try{await navigator.clipboard.writeText(location.href);$("sh").innerHTML=S('<path d="m5 12 5 5 9-10"/>',18)}catch(e){}};
 };
 const tabs=[["#","Início",I.home],["#lyrix","LYRIX",I.note],["#ajuda","Como instalar",I.help]];
-const split=()=>document.querySelectorAll(".split:not([data-s])").forEach(el=>{el.dataset.s=1;el.setAttribute("aria-label",el.textContent);el.innerHTML=[...el.textContent].map((c,i)=>`<span aria-hidden="true" style="animation-delay:${i*.08}s,${1.2+i*.08}s">${esc(c)}</span>`).join("")});
+const split=()=>document.querySelectorAll(".split:not([data-s])").forEach(el=>{el.dataset.s=1;el.setAttribute("aria-label",el.textContent);el.innerHTML=[...el.textContent].map((c,i)=>`<span aria-hidden="true" style="animation-delay:${i*.06}s">${esc(c)}</span>`).join("")});
 const route=()=>{
  const h=location.hash.slice(1);
  const a=APPS.find(x=>x.id==h)||(h=="ajuda"?APPS[0]:null);
