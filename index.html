@@ -23,7 +23,7 @@ svg{display:block}
 main{max-width:720px;margin:0 auto;padding-bottom:96px}
 .hdr{position:relative;display:flex;align-items:center;gap:12px;padding:20px 20px 18px}
 .aura{position:absolute;left:6px;top:50%;width:90px;height:90px;transform:translate(-10%,-50%);background:radial-gradient(closest-side,rgba(168,85,247,.45),transparent);filter:blur(8px);pointer-events:none}
-.logo{position:relative;width:52px;height:52px;border-radius:15px;flex:none;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,#2a1245,#0f0818);border:1.5px solid #E8B64C;box-shadow:0 0 16px rgba(168,85,247,.6),inset 0 0 10px rgba(168,85,247,.35)}
+.logo{position:relative;width:52px;height:52px;border-radius:15px;flex:none;display:grid;place-items:center;overflow:hidden;background:radial-gradient(circle at 50% 40%,#2a1245,#0f0818);border:1.5px solid #E8B64C;box-shadow:0 0 16px rgba(168,85,247,.6),inset 0 0 10px rgba(168,85,247,.35)}
 .brand{position:relative;line-height:1}
 .gname{font:400 31px/1 "Metal Mania",Impact,sans-serif;color:#fff;letter-spacing:1px;-webkit-text-stroke:1px #6b6475;text-shadow:0 0 12px rgba(168,85,247,.9),0 0 28px rgba(139,43,226,.6),0 2px 0 #2a1840}
 .apps{font:700 11px Cinzel,serif;letter-spacing:5px;margin-top:5px;text-transform:uppercase;background:linear-gradient(100deg,#A8701E 0%,#FBE3A0 20%,#FFF6DA 28%,#FBE3A0 36%,#A8701E 60%,#A8701E 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -175,6 +175,7 @@ const start=xs=>{APPS=Array.isArray(xs)?xs.filter(a=>a&&!a.hidden&&/^[a-z0-9-]+$
  drawChips();drawBanner();drawList();route()};
 fetch("apps.json",{cache:"no-cache"}).then(r=>r.json()).then(start).catch(()=>start([]));
 fetch("config.json",{cache:"no-cache"}).then(r=>r.json()).then(c=>{
+ if(/^img\/loja\/[\w.-]+\.(webp|png|jpe?g)$/i.test(c.logo||"")){document.querySelector(".hdr .logo").innerHTML=`<img src="${c.logo}" alt="Logo GLADIADOR Store" style="width:100%;height:100%;object-fit:cover;border-radius:13px">`;const l=document.querySelector('link[rel=icon]');if(l)l.href=c.logo}
  if(c.aviso){$("aviso").textContent=c.aviso;$("aviso").hidden=false}
  if(c.rodape)$("rod").textContent="GLADIADOR Store · "+c.rodape;
  if(/^[A-Za-z0-9._]{1,30}$/.test(c.instagram||"")){const a=$("insta");a.href="https://instagram.com/"+c.instagram;a.innerHTML=S('<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".5"/>',18)+"@"+esc(c.instagram);a.hidden=false}

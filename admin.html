@@ -101,6 +101,9 @@ dialog::backdrop{background:rgba(0,0,0,.75)}
  <div id="apps"></div>
  <div class="row"><button class="sec" id="novo">+ Novo app</button><button id="publicar">Publicar no site</button></div>
  <h2>Configurações da loja</h2>
+ <label for="g-logo">Logo da loja (imagem quadrada, aparece no canto do site)</label><input id="g-logo" type="file" accept="image/png,image/jpeg,image/webp">
+ <div class="thumbs" id="g-logo-prev"></div>
+ <label><input id="g-logo-del" type="checkbox">Voltar para a coroa padrão</label>
  <label for="g-insta">Seu @ do Instagram (aparece no rodapé)</label><input id="g-insta" maxlength="30" placeholder="sem o @">
  <label for="g-aviso">Aviso no topo do site (opcional)</label><input id="g-aviso" maxlength="140" placeholder="Ex.: LYRIX 0.15 chegou!">
  <label for="g-rod">Texto do rodapé</label><input id="g-rod" maxlength="80">
@@ -198,7 +201,7 @@ async function load(){
  const j=await gh(`/repos/${OWNER}/${REPO}/contents/apps.json?ref=${encodeURIComponent(SITE_BRANCH)}`);
  data=JSON.parse(new TextDecoder().decode(unb64(j.content.replace(/\n/g,""))));
  try{const c=await gh(`/repos/${OWNER}/${REPO}/contents/config.json?ref=${encodeURIComponent(SITE_BRANCH)}`);cfg=JSON.parse(new TextDecoder().decode(unb64(c.content.replace(/\n/g,""))))}catch(e){cfg={}}
- $("g-insta").value=cfg.instagram||"";$("g-aviso").value=cfg.aviso||"";$("g-rod").value=cfg.rodape||"";
+ $("g-insta").value=cfg.instagram||"";$("g-logo").value="";$("g-logo-del").checked=false;$("g-logo-prev").innerHTML=cfg.logo?`<img src="${esc(cfg.logo)}" alt="">`:"";$("g-aviso").value=cfg.aviso||"";$("g-rod").value=cfg.rodape||"";
  dirty=false;pending={};drawList();loadHist();
 }
 async function loadHist(){
@@ -239,7 +242,8 @@ function openEdit(i){
  $("e-shots-prev").innerHTML=(a.shots||[]).map(s=>`<img src="${esc(pending[s]?.url||s)}" alt="">`).join("");
  $("e-del").hidden=i==null;show("edit");msg("");scrollTo(0,0);
 }
-let newIcon=null,newShots=null;
+let newIcon=null,newShots=null,newLogo=null;
+$("g-logo").onchange=async e=>{try{newLogo=e.target.files[0]?await toWebp(e.target.files[0],256,256,true):null;$("g-logo-prev").innerHTML=newLogo?`<img src="${newLogo.url}" alt="">`:""}catch(x){msg(x.message,"err")}};
 $("e-icon").onchange=async e=>{try{newIcon=e.target.files[0]?await toWebp(e.target.files[0],256,256,true):null;$("e-icon-prev").innerHTML=newIcon?`<img src="${newIcon.url}" alt="">`:""}catch(x){msg(x.message,"err")}};
 $("e-shots").onchange=async e=>{try{const fs=[...e.target.files].slice(0,6);newShots=fs.length?await Promise.all(fs.map(f=>toWebp(f,720,1600,false))):null;if(newShots)$("e-shots-prev").innerHTML=newShots.map(s=>`<img src="${s.url}" alt="">`).join("")}catch(x){msg(x.message,"err")}};
 const DL=/^https:\/\/github\.com\/1Hacker-anonimo\/[\w.-]+\/releases\/(download\/[\w.%+-]+\/[\w.%+-]+\.apk|latest)$/i;
@@ -267,7 +271,9 @@ $("apps").onclick=e=>{const b=e.target.closest("button");if(!b)return;
  [data[i],data[j]]=[data[j],data[i]];dirty=true;drawList()};
 $("novo").onclick=()=>openEdit(null);
 $("g-save").onclick=()=>{const ig=$("g-insta").value.trim().replace(/^@/,"");if(ig&&!/^[A-Za-z0-9._]{1,30}$/.test(ig))return msg("@ do Instagram inválido.","err");
- cfg={instagram:ig,aviso:$("g-aviso").value.trim(),rodape:$("g-rod").value.trim()};dirty=true;drawList();msg("Configurações guardadas. Toque em Publicar no site para valer.","ok")};
+ let logo=$("g-logo-del").checked?"":(cfg.logo||"");
+ if(newLogo&&!$("g-logo-del").checked){logo=`img/loja/logo-${Date.now().toString(36)}.webp`;pending[logo]=newLogo;newLogo=null}
+ cfg={instagram:ig,aviso:$("g-aviso").value.trim(),rodape:$("g-rod").value.trim()};if(logo)cfg.logo=logo;dirty=true;drawList();msg("Configurações guardadas. Toque em Publicar no site para valer.","ok")};
 
 // ---------- Publicar (vai para o ramo "painel"; a Camada 3 confere e põe no ar) ----------
 $("publicar").onclick=()=>{

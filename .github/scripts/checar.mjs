@@ -42,7 +42,8 @@ if (existsSync("config.json")) {
     if (c.instagram && !/^[A-Za-z0-9._]{1,30}$/.test(c.instagram)) err("config: @ do Instagram inválido");
     if (c.aviso && (typeof c.aviso !== "string" || c.aviso.length > 140)) err("config: aviso muito longo");
     if (c.rodape && (typeof c.rodape !== "string" || c.rodape.length > 80)) err("config: rodapé muito longo");
-    for (const k of Object.keys(c)) if (!["instagram", "aviso", "rodape"].includes(k)) err(`config: campo desconhecido ${k}`);
+    if (c.logo) { if (!/^img\/loja\/[\w.-]+\.(webp|png|jpg|jpeg)$/i.test(c.logo)) err("config: caminho do logo inválido"); else if (!existsSync(c.logo)) err("config: logo não encontrado"); else if (statSync(c.logo).size > 2e6) err("config: logo maior que 2 MB"); }
+    for (const k of Object.keys(c)) if (!["instagram", "aviso", "rodape", "logo"].includes(k)) err(`config: campo desconhecido ${k}`);
   } catch (e) { err("config.json inválido: " + e.message); }
 }
 
