@@ -6,8 +6,8 @@
   "ver": "0.14.0",
   "size": "25 MB",
   "android": "Android 8 ou mais novo",
-  "c1": "#8C6CFF",
-  "c2": "#FF4F8B",
+  "c1": "#8c6cff",
+  "c2": "#ff4f8b",
   "iconImg": "",
   "short": "Música sem anúncios, com letras e modo offline",
   "desc": "Ouça músicas e podcasts sem anúncios, veja a letra sincronizada (e traduzida), monte suas playlists e ouça até sem internet. Tem equalizador, transição suave entre músicas, retrospectiva do que você mais ouviu e funciona no carro e na TV.",
@@ -25,6 +25,8 @@
   "download": "https://github.com/1Hacker-anonimo/LYRIX-atualizacoes/releases/download/v0.14.0/LYRIX-0.14.0-code55.apk",
   "shots": [],
   "illus": true,
-  "featured": true
+  "featured": true,
+  "hidden": false,
+  "news": ""
  }
 ]
