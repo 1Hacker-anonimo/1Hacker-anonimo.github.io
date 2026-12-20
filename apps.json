@@ -23,8 +23,13 @@
    "Widget"
   ],
   "download": "https://github.com/1Hacker-anonimo/LYRIX-atualizacoes/releases/download/v0.14.0/LYRIX-0.14.0-code55.apk",
-  "shots": [],
-  "illus": true,
+  "shots": [
+   "img/lyrix/foto1-mxw2rgfi.webp",
+   "img/lyrix/foto2-mxw2rgfi.webp",
+   "img/lyrix/foto3-mxw2rgfi.webp",
+   "img/lyrix/foto4-mxw2rgfi.webp"
+  ],
+  "illus": false,
   "featured": true,
   "hidden": false,
   "news": ""
