@@ -91,7 +91,6 @@ dialog::backdrop{background:rgba(0,0,0,.75)}
  <label for="l-pass">Senha do painel</label>
  <input id="l-pass" type="password" autocomplete="current-password">
  <div class="row"><button id="l-go">Entrar</button></div>
- <p class="hint">Esqueceu a senha? <button class="sec" id="l-reset" style="min-height:36px;padding:4px 10px;font-size:13px">Configurar de novo</button> (vai pedir a chave do GitHub outra vez)</p>
 </section>
 
 <!-- Lista de apps -->
@@ -317,19 +316,18 @@ $("s-go").onclick=async()=>{
 };
 $("l-go").onclick=async()=>{
  const left=lockLeft();if(left)return msg(`Muitas tentativas erradas. Espere ${Math.ceil(left/1000)} segundos.`,"err");
- const box=store.get(KEY);if(!box)return show("setup");
+ const box=store.get(KEY);if(!box){addFail();$("l-pass").value="";return msg("Senha errada.","err")}
  $("l-go").disabled=true;msg("Abrindo…");
  try{TOKEN=await unseal(box,$("l-pass").value)}catch(x){addFail();TOKEN=null;$("l-go").disabled=false;$("l-pass").value="";return msg("Senha errada.","err")}
  $("l-pass").value="";
  try{await checkToken();store.del(FAIL);await load();show("list");msg("");poke()}
- catch(x){TOKEN=null;msg(x.status==401?"A chave do GitHub venceu ou foi apagada. Toque em Configurar de novo.":"Erro: "+x.message,"err")}
+ catch(x){TOKEN=null;msg(x.status==401?"A chave do GitHub venceu ou foi apagada.":"Erro: "+x.message,"err")}
  $("l-go").disabled=false;
 };
 $("l-pass").addEventListener("keydown",e=>{if(e.key=="Enter")$("l-go").click()});
-$("l-reset").onclick=()=>{if($("l-reset").dataset.sure!="1"){$("l-reset").dataset.sure="1";$("l-reset").textContent="Toque de novo para confirmar";return}store.del(KEY);store.del(FAIL);show("setup");msg("")};
 $("sair").onclick=()=>logout("Você saiu.");
 addEventListener("beforeunload",e=>{if(dirty){e.preventDefault();e.returnValue=""}});
-show(store.get(KEY)?"login":"setup");
+show(!store.get(KEY)&&location.hash=="#configurar"?"setup":"login");
 }
 </script>
 </body></html>
