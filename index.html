@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GLADIADOR Apps</title>
+<meta name="theme-color" content="#0B0B10">
+<meta name="description" content="Apps para Android feitos por GLADIADOR. Baixe o LYRIX, música sem anúncios, com letras e modo offline.">
+<meta property="og:title" content="GLADIADOR Apps">
+<meta property="og:description" content="Apps para Android, grátis. Baixe o LYRIX: música sem anúncios, com letras e modo offline.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%238C6CFF'/%3E%3Cstop offset='1' stop-color='%23FF4F8B'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='url(%23g)'/%3E%3Ctext x='32' y='45' font-family='Arial' font-weight='900' font-size='36' fill='white' text-anchor='middle'%3EG%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0B0B10;--fg:#F4F2FF;--mut:#A7A3BF;--card:#17161F;--line:rgba(255,255,255,.08);--acc:#A68BFF;--v:#8C6CFF;--p:#FF4F8B;--grad:linear-gradient(135deg,#8C6CFF,#FF4F8B)}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
+html{scroll-padding-top:20px}
+body{background:var(--bg);color:var(--fg);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+svg{display:block}
+main{max-width:720px;margin:0 auto;padding-bottom:96px}
+.hdr{display:flex;align-items:center;gap:12px;padding:20px 20px 16px}
+.logo{width:42px;height:42px;border-radius:13px;background:var(--grad);display:grid;place-items:center;color:#fff;font-weight:900;font-size:21px;flex:none}
+.brand{font-weight:800;font-size:20px;letter-spacing:-.3px;line-height:1.2}
+.brand small{display:block;font-size:12px;font-weight:500;color:var(--mut);letter-spacing:0}
+.search{margin:0 20px 16px;height:48px;border-radius:16px;background:var(--card);display:flex;align-items:center;gap:10px;padding:0 16px;color:var(--mut);border:1px solid var(--line)}
+.search input{flex:1;background:none;border:0;color:var(--fg);font:16px Inter,sans-serif;outline:none;height:100%}
+.search input::placeholder{color:var(--mut)}
+.chips{display:flex;gap:8px;padding:0 20px 18px;overflow-x:auto;scrollbar-width:none}
+.chip{padding:10px 16px;border-radius:999px;font-size:14px;font-weight:600;background:var(--card);border:1px solid var(--line);white-space:nowrap;min-height:44px;flex:none}
+.chip[aria-pressed=true]{background:var(--acc);color:#fff;border-color:transparent}
+.banner{display:block;margin:0 20px 24px;min-height:190px;border-radius:22px;background:linear-gradient(135deg,#8C6CFF 0%,#C35BD6 55%,#FF4F8B 100%);position:relative;overflow:hidden;color:#fff;padding:20px}
+.banner .tag{font-size:12px;font-weight:700;opacity:.85}
+.banner h2{font-size:34px;font-weight:900;margin-top:4px;letter-spacing:-.8px;line-height:1.05}
+.banner p{font-size:14px;opacity:.92;margin-top:6px;max-width:210px;line-height:1.4}
+.banner .go{display:inline-block;margin-top:16px;background:#fff;color:#111;font-weight:800;font-size:14px;padding:11px 18px;border-radius:999px}
+.banner .art{position:absolute;right:-20px;top:22px;width:160px;height:160px;border-radius:36px;transform:rotate(-12deg);background:rgba(255,255,255,.15);display:grid;place-items:center}
+.sec{display:flex;justify-content:space-between;align-items:baseline;padding:0 20px 8px}
+.sec h3{font-size:18px;font-weight:800}
+.sec span{font-size:13px;color:var(--mut)}
+.row{display:flex;align-items:center;gap:14px;padding:10px 20px;border-radius:16px}
+a.row:hover{background:rgba(255,255,255,.03)}
+.ic{width:60px;height:60px;border-radius:17px;flex:none;display:grid;place-items:center}
+.row .t{flex:1}
+.row .n{font-weight:700;font-size:16px}
+.row .m{font-size:13px;color:var(--mut);margin-top:2px}
+.get{padding:9px 18px;border-radius:999px;font-weight:800;font-size:14px;background:rgba(140,108,255,.18);color:#C9B8FF}
+.soon{padding:9px 14px;border-radius:999px;font-weight:700;font-size:13px;border:1.5px solid var(--line);color:var(--mut)}
+.empty{padding:24px 20px;color:var(--mut);font-size:14px}
+.more{margin:12px 20px 0;padding:16px;border-radius:16px;border:1.5px dashed var(--line);color:var(--mut);font-size:14px;text-align:center}
+.tab{position:fixed;bottom:0;left:0;right:0;height:72px;background:rgba(11,11,16,.92);border-top:1px solid var(--line);display:flex;justify-content:center;gap:clamp(24px,10vw,80px);padding:10px 0 calc(10px + env(safe-area-inset-bottom));font-size:12px;font-weight:600;color:var(--mut);backdrop-filter:blur(12px);z-index:5}
+.tab a{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:64px}
+.tab a.on{color:var(--acc)}
+.top{display:flex;justify-content:space-between;padding:16px 20px 8px}
+.ibtn{width:44px;height:44px;border-radius:50%;background:var(--card);display:grid;place-items:center}
+.hero{display:flex;gap:16px;padding:8px 20px 20px;align-items:center}
+.hero .ic{width:100px;height:100px;border-radius:28px}
+.hero h1{font-size:34px;font-weight:900;letter-spacing:-.8px;line-height:1.05}
+.hero .dev{color:var(--acc);font-weight:700;font-size:14px;margin-top:4px}
+.hero .cat{font-size:13px;color:var(--mut);margin-top:2px}
+.stats{display:flex;margin:0 20px 18px;border-radius:16px;background:var(--card);border:1px solid var(--line);padding:12px 0}
+.stats div{flex:1;text-align:center;border-right:1px solid var(--line)}
+.stats div:last-child{border:none}
+.stats b{display:block;font-size:16px;font-weight:800}
+.stats small{font-size:12px;color:var(--mut)}
+.dl{margin:0 20px 10px;min-height:56px;border-radius:16px;background:linear-gradient(90deg,#8C6CFF,#FF4F8B);color:#fff;font-weight:800;font-size:18px;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 10px 30px rgba(255,79,139,.3)}
+.note{font-size:13px;color:var(--mut);text-align:center;margin-bottom:22px;padding:0 20px}
+.shots{display:flex;gap:12px;padding:0 20px 6px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:20px;scrollbar-width:none}
+.shot{width:150px;height:280px;flex:none;border-radius:20px;position:relative;overflow:hidden;border:1px solid var(--line);scroll-snap-align:start;color:#fff}
+.shot .lb{position:absolute;left:0;right:0;bottom:0;padding:10px 12px;font-size:12px;font-weight:700;background:linear-gradient(transparent,rgba(0,0,0,.6))}
+.mark{font-size:12px;color:var(--mut);padding:0 20px 22px}
+.blk{padding:0 20px 24px}
+.blk h3{font-size:18px;font-weight:800;margin-bottom:8px}
+.blk p{color:var(--mut);font-size:15px}
+.feat{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.feat span{font-size:13px;font-weight:600;padding:7px 12px;border-radius:999px;background:var(--card);border:1px solid var(--line)}
+.steps{list-style:none;counter-reset:s;display:grid;gap:10px}
+.steps li{counter-increment:s;display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:15px;color:var(--fg)}
+.steps li::before{content:counter(s);flex:none;width:26px;height:26px;border-radius:50%;background:var(--grad);display:grid;place-items:center;font-weight:800;font-size:13px;color:#fff}
+.foot{text-align:center;color:var(--mut);font-size:13px;padding:8px 20px 20px}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:no-preference){.ic,.banner,.dl{transition:transform .15s}.banner:active,.dl:active{transform:scale(.98)}}
+</style></head>
+<body>
+<main>
+<section id="v-home">
+  <div class="hdr"><div class="logo">G</div><div class="brand">GLADIADOR Apps<small>apps feitos por mim, grátis</small></div></div>
+  <label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Buscar apps…" aria-label="Buscar apps"></label>
+  <div class="chips" id="chips"></div>
+  <a class="banner" href="#lyrix"><div class="tag">Destaque</div><h2>LYRIX</h2><p>Música sem anúncios, com letras e modo offline</p><span class="go">Baixar grátis</span><div class="art" id="bart"></div></a>
+  <div class="sec"><h3>Todos os apps</h3><span id="count"></span></div>
+  <div id="list"></div>
+  <div class="more">Mais apps em breve por aqui</div>
+</section>
+<section id="v-app" hidden></section>
+<p class="foot">GLADIADOR Apps · apps para Android</p>
+</main>
+<nav class="tab" id="tab"></nav>
+<script>
+{
+const S=(p,w=22,c="currentColor")=>`<svg width="${w}" height="${w}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+const I={note:'<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>',home:'<path d="M3 11 12 3l9 8v10H3z"/>',help:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14"/><path d="M12 17.5h.01"/>',dl:'<path d="M12 3v12m0 0-5-5m5 5 5-5"/><path d="M4 20h16"/>',back:'<path d="m15 18-6-6 6-6"/>',share:'<path d="M12 3v13"/><path d="m7 8 5-5 5 5"/><path d="M5 14v6h14v-6"/>'};
+
+// Para adicionar um app novo, copie o bloco do LYRIX e troque os dados.
+const APPS=[{
+ id:"lyrix",name:"LYRIX",cat:"Música",ver:"0.14.0",size:"25 MB",android:"Android 8 ou mais novo",
+ grad:"linear-gradient(135deg,#8C6CFF,#FF4F8B)",icon:I.note,
+ short:"Música sem anúncios, com letras e modo offline",
+ desc:"Ouça músicas e podcasts sem anúncios, veja a letra sincronizada (e traduzida), monte suas playlists e ouça até sem internet. Tem equalizador, transição suave entre músicas, retrospectiva do que você mais ouviu e funciona no carro e na TV.",
+ feats:["Letras sincronizadas","Tradução da letra","Equalizador","Modo offline","Crossfade","Podcasts","Chromecast","Android Auto","Widget"],
+ download:"https://github.com/1Hacker-anonimo/LYRIX-atualizacoes/releases/download/v0.14.0/LYRIX-0.14.0-code55.apk"
+}];
+const CATS=["Todos","Música","Ferramentas","Jogos"];
+let cat="Todos";
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const icon=(a,s=60)=>`<div class="ic" style="width:${s}px;height:${s}px;background:${a.grad}">${S(a.icon,s*.48,"#fff")}</div>`;
+const $=id=>document.getElementById(id);
+
+$("bart").innerHTML=S(I.note,74,"#fff");
+const drawChips=()=>$("chips").innerHTML=CATS.map(c=>`<button class="chip" aria-pressed="${c==cat}" data-c="${c}">${c}</button>`).join("");
+const drawList=()=>{
+ const q=$("q").value.trim().toLowerCase();
+ const xs=APPS.filter(a=>(cat=="Todos"||a.cat==cat)&&(!q||(a.name+" "+a.cat+" "+a.short).toLowerCase().includes(q)));
+ $("count").textContent=xs.length+(xs.length==1?" app":" apps");
+ $("list").innerHTML=xs.length?xs.map(a=>`<a class="row" href="#${a.id}">${icon(a)}<div class="t"><div class="n">${esc(a.name)}</div><div class="m">${esc(a.cat)} · grátis · ${esc(a.size)}</div></div><span class="get">Baixar</span></a>`).join(""):`<p class="empty">Nenhum app aqui ainda.</p>`;
+};
+const shots=[
+ ["linear-gradient(160deg,#8C6CFF,#2a1f55 60%,#0B0B10)",`<div style="margin:30px auto 0;width:104px;height:104px;border-radius:14px;background:linear-gradient(135deg,#FF4F8B,#8C6CFF)"></div><div style="font:700 11px Inter;text-align:center;margin-top:14px">Tocando agora</div><div style="margin:12px 16px 0;height:3px;border-radius:2px;background:#ffffff33"><div style="width:45%;height:100%;background:#fff;border-radius:2px"></div></div><div style="display:flex;justify-content:center;gap:14px;margin-top:16px;align-items:center"><i style="width:14px;height:14px;border-radius:50%;background:#fff6"></i><i style="width:30px;height:30px;border-radius:50%;background:#fff"></i><i style="width:14px;height:14px;border-radius:50%;background:#fff6"></i></div>`,"Player"],
+ ["linear-gradient(160deg,#FF4F8B,#3a1830 60%,#0B0B10)",`<div style="padding:34px 14px 0;font:800 13px/1.8 Inter;opacity:.45">Eu vou seguir</div><div style="padding:0 14px;font:800 17px/1.5 Inter">cantando a letra junto com você</div><div style="padding:0 14px;font:800 13px/1.8 Inter;opacity:.45">no ritmo da noite</div>`,"Letras"],
+ ["linear-gradient(160deg,#5b46c9,#0B0B10 70%)",`<div style="padding:26px 14px 0;font:800 13px Inter">Biblioteca</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px 14px">${["#8C6CFF","#FF4F8B","#2BD66B","#FFB547"].map(c=>`<i style="height:54px;border-radius:9px;background:${c}"></i>`).join("")}</div>`,"Biblioteca"]];
+const drawApp=a=>{
+ $("v-app").innerHTML=`<div class="top"><a class="ibtn" href="#" aria-label="Voltar">${S(I.back,20)}</a><button class="ibtn" id="sh" aria-label="Copiar link">${S(I.share,18)}</button></div>
+ <div class="hero">${icon(a,100)}<div><h1>${esc(a.name)}</h1><div class="dev">GLADIADOR Apps</div><div class="cat">${esc(a.cat)} · Android · grátis</div></div></div>
+ <div class="stats"><div><b>Grátis</b><small>preço</small></div><div><b>${esc(a.ver)}</b><small>versão</small></div><div><b>${esc(a.size)}</b><small>tamanho</small></div><div><b>Sem</b><small>anúncios</small></div></div>
+ <a class="dl" href="${esc(a.download)}" target="_blank" rel="noopener">${S(I.dl,20)}Baixar APK</a>
+ <p class="note">${esc(a.android)} · arquivo direto do GitHub</p>
+ <div class="shots">${shots.map(s=>`<div class="shot" style="background:${s[0]}">${s[1]}<div class="lb">${s[2]}</div></div>`).join("")}</div>
+ <p class="mark">Imagens ilustrativas do app</p>
+ <div class="blk"><h3>Sobre o app</h3><p>${esc(a.desc)}</p><div class="feat">${a.feats.map(f=>`<span>${esc(f)}</span>`).join("")}</div></div>
+ <div class="blk" id="instalar"><h3>Como instalar</h3><ol class="steps"><li>Toque em Baixar APK e espere o download terminar.</li><li>Abra o arquivo baixado (fica em Downloads ou na notificação).</li><li>Se o celular pedir, toque em Configurações e ative "Permitir desta fonte".</li><li>Volte e toque em Instalar. Pronto!</li></ol></div>`;
+ $("sh").onclick=async()=>{try{await navigator.clipboard.writeText(location.href);$("sh").innerHTML=S('<path d="m5 12 5 5 9-10"/>',18)}catch(e){}};
+};
+const tabs=[["#","Início",I.home],["#lyrix","LYRIX",I.note],["#ajuda","Como instalar",I.help]];
+const route=()=>{
+ const h=location.hash.slice(1);
+ const a=APPS.find(x=>x.id==h)||(h=="ajuda"?APPS[0]:null);
+ $("v-home").hidden=!!a;$("v-app").hidden=!a;
+ if(a){drawApp(a);if(h=="ajuda")$("instalar").scrollIntoView();else scrollTo(0,0)}
+ $("tab").innerHTML=tabs.map(t=>`<a href="${t[0]}" class="${(t[0]=="#"?"":t[0].slice(1))==h?"on":""}">${S(t[2],22)}${t[1]}</a>`).join("");
+};
+$("chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;cat=b.dataset.c;drawChips();drawList()});
+$("q").addEventListener("input",drawList);
+addEventListener("hashchange",route);
+drawChips();drawList();route();
+}
+</script>
+</body></html>

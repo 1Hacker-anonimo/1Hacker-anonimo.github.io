@@ -1,2 +1,3 @@
-# 1Hacker-anonimo.github.io
-GLADIADOR Apps - lojinha de apps
+# GLADIADOR Apps
+
+Site da lojinha de apps: https://1hacker-anonimo.github.io
