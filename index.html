@@ -97,6 +97,18 @@ a.row:hover{background:rgba(255,255,255,.03)}
 .split span{opacity:0;transform:translateY(.5em) scale(.8);animation:rise .5s ease-out forwards}
 @keyframes rise{to{opacity:1;transform:none}}
 }
+.shot[data-z]{cursor:zoom-in}
+.lbx{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.94);display:flex;flex-direction:column}
+.lbx .bar{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;padding-top:calc(14px + env(safe-area-inset-top))}
+.lbx .cnt{font-weight:700;color:var(--acc)}
+.lbx .cls{width:48px;height:48px;border-radius:50%;background:#1b1b1f;border:1px solid var(--line);color:#fff;font:700 26px/1 Inter;display:grid;place-items:center}
+.lbx .track{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.lbx .track::-webkit-scrollbar{display:none}
+.lbx .pg{flex:0 0 100%;scroll-snap-align:center;display:grid;place-items:center;padding:6px 16px 24px}
+.lbx .pg img{max-width:100%;max-height:calc(100vh - 120px);border-radius:18px;box-shadow:0 0 40px rgba(168,85,247,.35);object-fit:contain}
+.lbx .nav{position:absolute;top:50%;width:48px;height:48px;border-radius:50%;background:rgba(27,27,31,.85);border:1px solid var(--line);color:#fff;font:700 24px/1 Inter;display:grid;place-items:center}
+.lbx .nav.p{left:10px}.lbx .nav.n{right:10px}
+@media(hover:none){.lbx .nav{display:none}}
 [hidden]{display:none!important}
 @media(prefers-reduced-motion:no-preference){.ic,.banner,.dl{transition:transform .15s}.banner:active,.dl:active{transform:scale(.98)}}
 </style></head>
@@ -116,6 +128,7 @@ a.row:hover{background:rgba(255,255,255,.03)}
 <p class="foot"><span id="rod">GLADIADOR Store · apps para Android</span><a id="insta" class="insta" hidden target="_blank" rel="noopener"></a></p>
 </main>
 <nav class="tab" id="tab"></nav>
+<div class="lbx" id="lbx" hidden role="dialog" aria-label="Foto ampliada"><div class="bar"><span class="cnt" id="lbc"></span><button class="cls" id="lbclose" aria-label="Fechar">×</button></div><div class="track" id="lbt"></div><button class="nav p" id="lbp" aria-label="Anterior">‹</button><button class="nav n" id="lbn" aria-label="Próxima">›</button></div>
 <script>
 {
 const S=(p,w=22,c="currentColor")=>`<svg width="${w}" height="${w}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
@@ -144,7 +157,7 @@ const shots=[
  ["linear-gradient(160deg,#5b46c9,#0B0B10 70%)",`<div style="padding:26px 14px 0;font:800 13px Inter">Biblioteca</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px 14px">${["#8C6CFF","#FF4F8B","#2BD66B","#FFB547"].map(c=>`<i style="height:54px;border-radius:9px;background:${c}"></i>`).join("")}</div>`,"Biblioteca"]];
 const drawBanner=()=>{const f=APPS.find(a=>a.featured)||APPS[0],b=$("banner");if(!f){b.hidden=true;return}
  b.hidden=false;b.href="#"+f.id;b.innerHTML=`<div class="tag">Destaque</div><h2 class="split">${esc(f.name)}</h2><p>${esc(f.short)}</p><span class="go">Baixar grátis</span>${safeImg(f.iconImg)?`<img class="art" src="${safeImg(f.iconImg)}" alt="" style="object-fit:cover">`:`<div class="art" style="background:linear-gradient(135deg,${col(f.c1)},${col(f.c2)})">${S(I.note,74,"#fff")}</div>`}`};
-const shotHtml=a=>a.illus?shots.map(s=>`<div class="shot" style="background:${s[0]}">${s[1]}<div class="lb">${s[2]}</div></div>`).join(""):(a.shots||[]).map(safeImg).filter(Boolean).map(u=>`<img class="shot" src="${u}" alt="Foto de tela de ${esc(a.name)}" loading="lazy" style="object-fit:cover">`).join("");
+const shotHtml=a=>a.illus?shots.map(s=>`<div class="shot" style="background:${s[0]}">${s[1]}<div class="lb">${s[2]}</div></div>`).join(""):(a.shots||[]).map(safeImg).filter(Boolean).map((u,i)=>`<img class="shot" data-z="${i}" role="button" tabindex="0" src="${u}" alt="Foto de tela de ${esc(a.name)}" loading="lazy" style="object-fit:cover">`).join("");
 const drawApp=a=>{
  $("v-app").innerHTML=`<div class="top"><a class="ibtn" href="#" aria-label="Voltar">${S(I.back,20)}</a><button class="ibtn" id="sh" aria-label="Copiar link">${S(I.share,18)}</button></div>
  <div class="hero">${icon(a,100)}<div><h1 class="split">${esc(a.name)}</h1><div class="dev shine" style="display:inline-block">GLADIADOR Store</div><div class="cat">${esc(a.cat)} · Android · grátis</div></div></div>
@@ -170,6 +183,26 @@ const route=()=>{
 $("chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;cat=b.dataset.c;drawChips();drawList()});
 $("q").addEventListener("input",drawList);
 addEventListener("hashchange",route);
+
+// ---- foto ampliada ----
+let lbOpen=false;
+const lbGo=i=>{const t=$("lbt"),pg=t.children[i];if(pg)t.scrollTo({left:pg.offsetLeft,behavior:"smooth"})};
+const lbIdx=()=>{const t=$("lbt");return Math.round(t.scrollLeft/Math.max(1,t.clientWidth))};
+const lbCount=()=>{$("lbc").textContent=`${lbIdx()+1} / ${$("lbt").children.length}`};
+function openLb(i){const imgs=[...document.querySelectorAll("#v-app img.shot[data-z]")];if(!imgs.length)return;
+ $("lbt").innerHTML=imgs.map(m=>`<div class="pg"><img src="${m.getAttribute("src")}" alt="${esc(m.alt)}"></div>`).join("");
+ $("lbx").hidden=false;document.body.style.overflow="hidden";lbOpen=true;
+ requestAnimationFrame(()=>{const t=$("lbt");t.scrollLeft=t.children[i].offsetLeft;lbCount()});
+ try{history.pushState({lb:1},"")}catch(e){}}
+function closeLb(back){if(!lbOpen)return;lbOpen=false;$("lbx").hidden=true;document.body.style.overflow="";if(back)try{history.back()}catch(e){}}
+$("v-app").addEventListener("click",e=>{const m=e.target.closest("img.shot[data-z]");if(m)openLb(+m.dataset.z)});
+$("v-app").addEventListener("keydown",e=>{const m=e.target.closest("img.shot[data-z]");if(m&&(e.key=="Enter"||e.key==" ")){e.preventDefault();openLb(+m.dataset.z)}});
+$("lbclose").onclick=()=>closeLb(true);
+$("lbt").addEventListener("click",e=>{if(!e.target.closest("img"))closeLb(true)});
+$("lbt").addEventListener("scroll",lbCount,{passive:true});
+$("lbp").onclick=()=>lbGo(Math.max(0,lbIdx()-1));$("lbn").onclick=()=>lbGo(lbIdx()+1);
+addEventListener("keydown",e=>{if(!lbOpen)return;if(e.key=="Escape")closeLb(true);if(e.key=="ArrowRight")lbGo(lbIdx()+1);if(e.key=="ArrowLeft")lbGo(Math.max(0,lbIdx()-1))});
+addEventListener("popstate",()=>closeLb(false));
 const start=xs=>{APPS=Array.isArray(xs)?xs.filter(a=>a&&!a.hidden&&/^[a-z0-9-]+$/.test(a.id)):[];const f=APPS.find(a=>a.featured)||APPS[0];
  if(f)tabs=[["#","Início",I.home],["#"+f.id,f.name.slice(0,12),I.note],["#ajuda","Como instalar",I.help]];
  drawChips();drawBanner();drawList();route()};
