@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src https://api.github.com 'self'; form-action 'none'; base-uri 'none'">
+<title>Painel · GLADIADOR Store</title>
+<link href="https://fonts.googleapis.com/css2?family=Metal+Mania&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#000;--fg:#F3EEFA;--mut:#A79DB8;--card:#111113;--line:rgba(255,255,255,.1);--acc:#E8B64C;--pur:#A855F7;--red:#ff5c6f;--ok:#2BD66B;--gold:linear-gradient(135deg,#FBE3A0,#E8B64C 45%,#A8701E)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 Inter,system-ui,sans-serif}
+main{max-width:640px;margin:0 auto;padding:20px 18px 60px}
+h1{font:400 30px/1 "Metal Mania",Impact,sans-serif;margin:0;text-shadow:0 0 12px rgba(168,85,247,.8)}
+h1 small{display:block;font:700 12px Inter;color:var(--acc);letter-spacing:4px;margin-top:6px;text-shadow:none}
+h2{font-size:20px;margin:26px 0 10px}
+p{color:var(--mut);margin:6px 0 14px}
+label{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}
+input,textarea,select{width:100%;font:16px Inter,sans-serif;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+input[type=color]{height:48px;padding:4px}
+input[type=checkbox]{width:22px;height:22px;vertical-align:middle;margin-right:8px}
+textarea{min-height:110px;resize:vertical}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+button{font:700 16px Inter,sans-serif;border:0;border-radius:12px;padding:13px 18px;min-height:48px;cursor:pointer;color:#1a1004;background:var(--gold)}
+button.sec{background:var(--card);color:var(--fg);border:1px solid var(--line)}
+button.bad{background:#3a0d14;color:#ffb3bd;border:1px solid #6b1a26}
+button:disabled{opacity:.5;cursor:wait}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.row>*{flex:1 1 140px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}
+.app{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.app .ic{width:52px;height:52px;border-radius:14px;flex:none;object-fit:cover}
+.app .t{flex:1 1 160px}
+.app b{display:block}
+.app small{color:var(--mut)}
+.app .mv{padding:8px 10px;min-width:40px}
+.app button{flex:none;min-height:44px;padding:8px 14px;font-size:14px}
+.msg{padding:12px 14px;border-radius:12px;margin:12px 0;font-size:14px}
+.msg.err{background:#2a0a10;color:#ffb3bd;border:1px solid #6b1a26}
+.msg.ok{background:#0b2414;color:#a8f0c2;border:1px solid #1d5c33}
+.msg.info{background:#17112a;color:#d9c8ff;border:1px solid #3b2a66}
+.layers{display:grid;gap:8px;margin:14px 0}
+.layers div{display:flex;gap:10px;align-items:center;font-size:14px;color:var(--mut)}
+.layers i{font-style:normal;width:26px;height:26px;border-radius:50%;background:var(--gold);color:#1a1004;display:grid;place-items:center;font-weight:800;flex:none}
+.thumbs{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.thumbs img{height:90px;border-radius:8px;border:1px solid var(--line)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.top button{flex:none;min-height:40px;padding:8px 14px;font-size:14px}
+.hint{font-size:13px;color:var(--mut);margin-top:4px}
+ol{color:var(--mut);padding-left:20px}
+ol li{margin:6px 0}
+a{color:var(--acc)}
+dialog{background:#0c0c0e;color:var(--fg);border:1px solid var(--acc);border-radius:16px;max-width:520px;width:calc(100% - 32px)}
+dialog::backdrop{background:rgba(0,0,0,.75)}
+[hidden]{display:none!important}
+</style></head>
+<body>
+<main>
+<div class="top"><h1>GLADIADOR<small>PAINEL ADMIN</small></h1><button class="sec" id="sair" hidden>Sair</button></div>
+<div id="msg"></div>
+
+<!-- Configuração (primeira vez neste aparelho) -->
+<section id="v-setup" hidden>
+ <h2>Configurar o painel neste aparelho</h2>
+ <p>Isso é feito uma vez só. Depois você entra só com a senha.</p>
+ <div class="layers">
+  <div><i>1</i>Senha do painel: abre o painel neste aparelho.</div>
+  <div><i>2</i>Chave do GitHub: só funciona no repositório do site e fica guardada criptografada com a sua senha.</div>
+  <div><i>3</i>Checagem automática: o GitHub confere cada mudança antes de ir ao ar e barra o que estiver errado.</div>
+ </div>
+ <details class="card"><summary><b>Como criar a chave do GitHub</b></summary><ol>
+  <li>Abra <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a>.</li>
+  <li>Nome: "Painel GLADIADOR Store". Expiração: 90 dias.</li>
+  <li>Em Repository access, escolha "Only select repositories" e marque só <b>1Hacker-anonimo.github.io</b>.</li>
+  <li>Em Permissions, Repository permissions, ponha <b>Contents</b> em "Read and write". Não marque mais nada.</li>
+  <li>Toque em Generate token, copie e cole aqui embaixo.</li>
+ </ol></details>
+ <label for="s-token">Chave do GitHub</label>
+ <input id="s-token" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_...">
+ <label for="s-pass">Crie uma senha para o painel</label>
+ <input id="s-pass" type="password" autocomplete="new-password" placeholder="pelo menos 10 caracteres">
+ <label for="s-pass2">Repita a senha</label>
+ <input id="s-pass2" type="password" autocomplete="new-password">
+ <div class="row"><button id="s-go">Salvar e entrar</button></div>
+</section>
+
+<!-- Login -->
+<section id="v-login" hidden>
+ <h2>Entrar</h2>
+ <label for="l-pass">Senha do painel</label>
+ <input id="l-pass" type="password" autocomplete="current-password">
+ <div class="row"><button id="l-go">Entrar</button></div>
+ <p class="hint">Esqueceu a senha? <button class="sec" id="l-reset" style="min-height:36px;padding:4px 10px;font-size:13px">Configurar de novo</button> (vai pedir a chave do GitHub outra vez)</p>
+</section>
+
+<!-- Lista de apps -->
+<section id="v-list" hidden>
+ <h2>Seus apps</h2>
+ <p id="pend" hidden></p>
+ <div id="apps"></div>
+ <div class="row"><button class="sec" id="novo">+ Novo app</button><button id="publicar">Publicar no site</button></div>
+ <h2>Configurações da loja</h2>
+ <label for="g-insta">Seu @ do Instagram (aparece no rodapé)</label><input id="g-insta" maxlength="30" placeholder="sem o @">
+ <label for="g-aviso">Aviso no topo do site (opcional)</label><input id="g-aviso" maxlength="140" placeholder="Ex.: LYRIX 0.15 chegou!">
+ <label for="g-rod">Texto do rodapé</label><input id="g-rod" maxlength="80">
+ <div class="row"><button class="sec" id="g-save">Guardar configurações</button><a class="sec" href="./" target="_blank" rel="noopener" style="display:grid;place-items:center;text-decoration:none;border:1px solid var(--line);border-radius:12px;color:var(--fg);font-weight:700;min-height:48px">Ver o site</a></div>
+ <h2>Últimas publicações</h2>
+ <div id="hist"><p>Carregando…</p></div>
+</section>
+
+<!-- Editar app -->
+<section id="v-edit" hidden>
+ <h2 id="e-title">Novo app</h2>
+ <label for="e-name">Nome do app</label><input id="e-name" maxlength="40">
+ <label for="e-cat">Categoria</label><select id="e-cat"><option>Música</option><option>Ferramentas</option><option>Jogos</option><option>Outros</option></select>
+ <div class="row"><div><label for="e-ver">Versão</label><input id="e-ver" maxlength="20" placeholder="1.0.0"></div><div><label for="e-size">Tamanho</label><input id="e-size" maxlength="12" placeholder="25 MB"></div></div>
+ <label for="e-android">Android mínimo</label><input id="e-android" maxlength="40" value="Android 8 ou mais novo">
+ <label for="e-short">Frase curta</label><input id="e-short" maxlength="80" placeholder="Aparece no destaque">
+ <label for="e-desc">Sobre o app</label><textarea id="e-desc" maxlength="1200"></textarea>
+ <label for="e-news">Novidades desta versão (opcional)</label><textarea id="e-news" maxlength="600" style="min-height:80px" placeholder="O que mudou nesta versão"></textarea>
+ <label for="e-feats">Recursos (separe por vírgula)</label><input id="e-feats" maxlength="400" placeholder="Letras, Equalizador, Modo offline">
+ <label for="e-dl">Link do APK no GitHub</label><input id="e-dl" type="url" placeholder="https://github.com/1Hacker-anonimo/.../releases/download/...apk">
+ <p class="hint">Tem que ser um link do seu GitHub (github.com/1Hacker-anonimo/...). Os outros são barrados.</p>
+ <div class="row"><div><label for="e-c1">Cor 1 do ícone</label><input id="e-c1" type="color" value="#8C6CFF"></div><div><label for="e-c2">Cor 2 do ícone</label><input id="e-c2" type="color" value="#FF4F8B"></div></div>
+ <label for="e-icon">Ícone (imagem quadrada)</label><input id="e-icon" type="file" accept="image/png,image/jpeg,image/webp">
+ <div class="thumbs" id="e-icon-prev"></div>
+ <label for="e-shots">Fotos de tela (até 6)</label><input id="e-shots" type="file" accept="image/png,image/jpeg,image/webp" multiple>
+ <div class="thumbs" id="e-shots-prev"></div>
+ <label><input id="e-feat" type="checkbox">Mostrar no destaque da página inicial</label>
+ <label><input id="e-hide" type="checkbox">Esconder do site (fica guardado aqui)</label>
+ <div class="row"><button id="e-save">Guardar</button><button class="sec" id="e-cancel">Voltar</button></div>
+ <div class="row"><button class="bad" id="e-del" hidden>Excluir este app</button></div>
+</section>
+</main>
+
+<dialog id="conf">
+ <h2 style="margin-top:0">Confirmar publicação</h2>
+ <div id="c-sum"></div>
+ <label for="c-type">Para confirmar, digite PUBLICAR</label>
+ <input id="c-type" autocomplete="off" autocapitalize="characters">
+ <div class="row"><button id="c-go">Publicar</button><button class="sec" id="c-no">Cancelar</button></div>
+</dialog>
+
+<script>
+{
+const OWNER="1Hacker-anonimo", REPO="1Hacker-anonimo.github.io";
+const SITE_BRANCH="claude/project-thread-gslqod", PANEL_BRANCH="painel";
+const KEY="gs_admin_v1", FAIL="gs_admin_fail";
+const IDLE_MS=15*60*1000;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const show=v=>{for(const s of ["setup","login","list","edit"])$("v-"+s).hidden=s!=v;$("sair").hidden=!(v=="list"||v=="edit")};
+const msg=(t,k="info")=>{$("msg").innerHTML=t?`<div class="msg ${k}">${esc(t)}</div>`:""};
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+
+// ---------- Camada 1: senha (PBKDF2 + AES-GCM guardando a chave do GitHub) ----------
+const b64=u=>btoa(String.fromCharCode(...new Uint8Array(u)));
+const unb64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function deriveKey(pass,salt){
+ const base=await crypto.subtle.importKey("raw",new TextEncoder().encode(pass),"PBKDF2",false,["deriveKey"]);
+ return crypto.subtle.deriveKey({name:"PBKDF2",salt,iterations:600000,hash:"SHA-256"},base,{name:"AES-GCM",length:256},false,["encrypt","decrypt"]);
+}
+async function seal(token,pass){
+ const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));
+ const ct=await crypto.subtle.encrypt({name:"AES-GCM",iv},await deriveKey(pass,salt),new TextEncoder().encode(token));
+ return {salt:b64(salt),iv:b64(iv),ct:b64(ct)};
+}
+async function unseal(box,pass){
+ const pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:unb64(box.iv)},await deriveKey(pass,unb64(box.salt)),unb64(box.ct));
+ return new TextDecoder().decode(pt);
+}
+// trava depois de erros seguidos: 3 erros = espera 30s, 5+ erros = espera 15 min
+function lockLeft(){const f=store.get(FAIL)||{n:0,t:0};const wait=f.n>=5?15*60e3:f.n>=3?30e3:0;return Math.max(0,f.t+wait-Date.now())}
+function addFail(){const f=store.get(FAIL)||{n:0,t:0};store.set(FAIL,{n:f.n+1,t:Date.now()})}
+
+// ---------- Camada 2: chave do GitHub (só este repositório) ----------
+let TOKEN=null, idleTimer=null;
+async function gh(path,opt={}){
+ const r=await fetch("https://api.github.com"+path,{...opt,headers:{"Accept":"application/vnd.github+json","Authorization":"Bearer "+TOKEN,"X-GitHub-Api-Version":"2022-11-28",...(opt.body?{"Content-Type":"application/json"}:{})}});
+ if(r.status==204)return null;
+ const j=await r.json().catch(()=>({}));
+ if(!r.ok){const e=new Error(j.message||("Erro "+r.status));e.status=r.status;throw e}
+ return j;
+}
+async function checkToken(){
+ const r=await gh(`/repos/${OWNER}/${REPO}`);
+ if(!r.permissions||!r.permissions.push)throw new Error("Essa chave não tem permissão de escrita no repositório do site.");
+}
+function logout(m){TOKEN=null;clearTimeout(idleTimer);data=[];pending={};show("login");$("l-pass").value="";msg(m||"")}
+function poke(){clearTimeout(idleTimer);if(TOKEN)idleTimer=setTimeout(()=>logout("Você ficou 15 minutos parado e saiu por segurança."),IDLE_MS)}
+for(const e of ["pointerdown","keydown"])addEventListener(e,poke,true);
+
+// ---------- Dados ----------
+let data=[], cfg={}, pending={}, editing=null, dirty=false;
+const branchSha=async b=>{try{return (await gh(`/repos/${OWNER}/${REPO}/git/ref/heads/${b.split("/").map(encodeURIComponent).join("/")}`)).object.sha}catch(e){if(e.status==404)return null;throw e}};
+async function load(){
+ const j=await gh(`/repos/${OWNER}/${REPO}/contents/apps.json?ref=${encodeURIComponent(SITE_BRANCH)}`);
+ data=JSON.parse(new TextDecoder().decode(unb64(j.content.replace(/\n/g,""))));
+ try{const c=await gh(`/repos/${OWNER}/${REPO}/contents/config.json?ref=${encodeURIComponent(SITE_BRANCH)}`);cfg=JSON.parse(new TextDecoder().decode(unb64(c.content.replace(/\n/g,""))))}catch(e){cfg={}}
+ $("g-insta").value=cfg.instagram||"";$("g-aviso").value=cfg.aviso||"";$("g-rod").value=cfg.rodape||"";
+ dirty=false;pending={};drawList();loadHist();
+}
+async function loadHist(){
+ try{const cs=await gh(`/repos/${OWNER}/${REPO}/commits?sha=${encodeURIComponent(SITE_BRANCH)}&path=apps.json&per_page=5`);
+  $("hist").innerHTML=cs.length?cs.map(c=>`<div class="card" style="padding:10px 14px;margin:6px 0"><b style="font-size:14px">${esc(new Date(c.commit.author.date).toLocaleString("pt-BR"))}</b><br><small style="color:var(--mut)">${esc(c.commit.message.split("\n")[0])}</small></div>`).join(""):"<p>Nenhuma ainda.</p>"}
+ catch(e){$("hist").innerHTML="<p>Não deu para carregar.</p>"}
+}
+const slug=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,30)||"app";
+const iconHtml=a=>{const src=pending[a.iconImg]?.url||(a.iconImg?a.iconImg:"");return src?`<img class="ic" src="${esc(src)}" alt="">`:`<div class="ic" style="background:linear-gradient(135deg,${esc(a.c1)},${esc(a.c2)})"></div>`};
+function drawList(){
+ $("apps").innerHTML=data.length?data.map((a,i)=>`<div class="card app">${iconHtml(a)}<div class="t"><b>${esc(a.name)}${a.featured?" ★":""}${a.hidden?" (escondido)":""}</b><small>${esc(a.cat)} · ${esc(a.ver)} · ${esc(a.size)}</small></div><button class="sec mv" data-up="${i}" aria-label="Subir" ${i==0?"disabled":""}>↑</button><button class="sec mv" data-down="${i}" aria-label="Descer" ${i==data.length-1?"disabled":""}>↓</button><button class="sec" data-i="${i}">Editar</button></div>`).join(""):`<p>Nenhum app ainda.</p>`;
+ $("pend").hidden=!dirty;$("pend").textContent="Você tem mudanças guardadas que ainda não foram para o site. Toque em Publicar no site.";
+}
+
+// ---------- Imagens (reduzidas no próprio aparelho) ----------
+async function toWebp(file,maxW,maxH,square){
+ if(!/^image\/(png|jpeg|webp)$/.test(file.type))throw new Error("Use imagem PNG, JPG ou WEBP.");
+ if(file.size>15e6)throw new Error("Imagem muito grande (máximo 15 MB).");
+ const bmp=await createImageBitmap(file);
+ let sx=0,sy=0,sw=bmp.width,sh=bmp.height;
+ if(square){const m=Math.min(sw,sh);sx=(sw-m)/2;sy=(sh-m)/2;sw=sh=m}
+ const k=Math.min(1,maxW/sw,maxH/sh),w=Math.round(sw*k),h=Math.round(sh*k);
+ const c=document.createElement("canvas");c.width=w;c.height=h;c.getContext("2d").drawImage(bmp,sx,sy,sw,sh,0,0,w,h);
+ const blob=await new Promise(r=>c.toBlob(r,"image/webp",.85));
+ return {blob,url:URL.createObjectURL(blob)};
+}
+
+// ---------- Editar ----------
+const F=["name","cat","ver","size","android","short","desc","dl","c1","c2"];
+function openEdit(i){
+ editing=i;const a=i==null?{cat:"Música",android:"Android 8 ou mais novo",c1:"#8C6CFF",c2:"#FF4F8B",feats:[],shots:[]}:data[i];
+ $("e-title").textContent=i==null?"Novo app":"Editar "+a.name;
+ $("e-name").value=a.name||"";$("e-cat").value=a.cat||"Outros";$("e-ver").value=a.ver||"";$("e-size").value=a.size||"";$("e-android").value=a.android||"";
+ $("e-short").value=a.short||"";$("e-desc").value=a.desc||"";$("e-feats").value=(a.feats||[]).join(", ");$("e-dl").value=a.download||"";
+ $("e-c1").value=a.c1||"#8C6CFF";$("e-c2").value=a.c2||"#FF4F8B";$("e-feat").checked=!!a.featured;$("e-hide").checked=!!a.hidden;$("e-news").value=a.news||"";
+ $("e-icon").value="";$("e-shots").value="";
+ $("e-icon-prev").innerHTML=a.iconImg?`<img src="${esc(pending[a.iconImg]?.url||a.iconImg)}" alt="">`:"";
+ $("e-shots-prev").innerHTML=(a.shots||[]).map(s=>`<img src="${esc(pending[s]?.url||s)}" alt="">`).join("");
+ $("e-del").hidden=i==null;show("edit");msg("");scrollTo(0,0);
+}
+let newIcon=null,newShots=null;
+$("e-icon").onchange=async e=>{try{newIcon=e.target.files[0]?await toWebp(e.target.files[0],256,256,true):null;$("e-icon-prev").innerHTML=newIcon?`<img src="${newIcon.url}" alt="">`:""}catch(x){msg(x.message,"err")}};
+$("e-shots").onchange=async e=>{try{const fs=[...e.target.files].slice(0,6);newShots=fs.length?await Promise.all(fs.map(f=>toWebp(f,720,1600,false))):null;if(newShots)$("e-shots-prev").innerHTML=newShots.map(s=>`<img src="${s.url}" alt="">`).join("")}catch(x){msg(x.message,"err")}};
+const DL=/^https:\/\/github\.com\/1Hacker-anonimo\/[\w.-]+\/releases\/(download\/[\w.%+-]+\/[\w.%+-]+\.apk|latest)$/i;
+$("e-save").onclick=()=>{
+ const g=id=>$(id).value.trim();
+ const name=g("e-name");if(!name)return msg("Escreva o nome do app.","err");
+ const download=g("e-dl");if(!DL.test(download))return msg("O link do APK tem que ser do seu GitHub, tipo https://github.com/1Hacker-anonimo/NOME/releases/download/v1.0/app.apk","err");
+ const old=editing==null?{}:data[editing];
+ let id=old.id||slug(name);if(editing==null){let n=2,b=id;while(data.some(a=>a.id==id))id=b+"-"+n++}
+ const stamp=Date.now().toString(36);
+ const a={...old,id,name,cat:$("e-cat").value,ver:g("e-ver"),size:g("e-size"),android:g("e-android"),short:g("e-short"),desc:g("e-desc"),
+  feats:g("e-feats").split(",").map(s=>s.trim()).filter(Boolean).slice(0,15),download,c1:$("e-c1").value,c2:$("e-c2").value,featured:$("e-feat").checked,hidden:$("e-hide").checked,news:g("e-news"),shots:old.shots||[],iconImg:old.iconImg||"",illus:!!old.illus};
+ if(newIcon){const p=`img/${id}/icone-${stamp}.webp`;pending[p]=newIcon;a.iconImg=p}
+ if(newShots){a.shots=newShots.map((s,i)=>{const p=`img/${id}/foto${i+1}-${stamp}.webp`;pending[p]=s;return p});a.illus=false}
+ if(a.featured)data.forEach(x=>x.featured=false);
+ if(editing==null)data.push(a);else data[editing]=a;
+ newIcon=newShots=null;dirty=true;drawList();show("list");msg("Guardado. Quando terminar, toque em Publicar no site.","ok");
+};
+$("e-cancel").onclick=()=>{newIcon=newShots=null;show("list");msg("")};
+$("e-del").onclick=()=>{if(editing==null)return;const n=data[editing].name;if($("e-del").dataset.sure!="1"){$("e-del").dataset.sure="1";$("e-del").textContent="Toque de novo para excluir "+n;return}
+ $("e-del").dataset.sure="";$("e-del").textContent="Excluir este app";data.splice(editing,1);dirty=true;drawList();show("list");msg(n+" foi removido. Toque em Publicar no site para valer.","ok")};
+$("apps").onclick=e=>{const b=e.target.closest("button");if(!b)return;
+ if(b.dataset.i!=null)return openEdit(+b.dataset.i);
+ const i=+(b.dataset.up??b.dataset.down),j=b.dataset.up!=null?i-1:i+1;if(j<0||j>=data.length)return;
+ [data[i],data[j]]=[data[j],data[i]];dirty=true;drawList()};
+$("novo").onclick=()=>openEdit(null);
+$("g-save").onclick=()=>{const ig=$("g-insta").value.trim().replace(/^@/,"");if(ig&&!/^[A-Za-z0-9._]{1,30}$/.test(ig))return msg("@ do Instagram inválido.","err");
+ cfg={instagram:ig,aviso:$("g-aviso").value.trim(),rodape:$("g-rod").value.trim()};dirty=true;drawList();msg("Configurações guardadas. Toque em Publicar no site para valer.","ok")};
+
+// ---------- Publicar (vai para o ramo "painel"; a Camada 3 confere e põe no ar) ----------
+$("publicar").onclick=()=>{
+ if(!dirty)return msg("Não há nada novo para publicar.","info");
+ $("c-sum").innerHTML=`<p>${data.length} app(s) no site depois desta publicação:</p><ul>${data.map(a=>`<li>${esc(a.name)} ${esc(a.ver)}</li>`).join("")}</ul><p>${Object.keys(pending).length} imagem(ns) nova(s).</p><p>Depois de publicar, o GitHub confere tudo (3ª camada) e só então o site muda.</p>`;
+ $("c-type").value="";$("conf").showModal();
+};
+$("c-no").onclick=()=>$("conf").close();
+$("c-go").onclick=async()=>{
+ if($("c-type").value.trim().toUpperCase()!="PUBLICAR")return $("c-type").focus();
+ $("c-go").disabled=true;
+ try{
+  const base=await branchSha(SITE_BRANCH);
+  const baseCommit=await gh(`/repos/${OWNER}/${REPO}/git/commits/${base}`);
+  const tree=[];
+  const blob=async(content,encoding)=>(await gh(`/repos/${OWNER}/${REPO}/git/blobs`,{method:"POST",body:JSON.stringify({content,encoding})})).sha;
+  tree.push({path:"apps.json",mode:"100644",type:"blob",sha:await blob(JSON.stringify(data,null,1)+"\n","utf-8")});
+  tree.push({path:"config.json",mode:"100644",type:"blob",sha:await blob(JSON.stringify(cfg,null,1)+"\n","utf-8")});
+  for(const [p,v] of Object.entries(pending)){const buf=await v.blob.arrayBuffer();let s="";const u=new Uint8Array(buf);for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode(...u.subarray(i,i+32768));tree.push({path:p,mode:"100644",type:"blob",sha:await blob(btoa(s),"base64")})}
+  const t=await gh(`/repos/${OWNER}/${REPO}/git/trees`,{method:"POST",body:JSON.stringify({base_tree:baseCommit.tree.sha,tree})});
+  const c=await gh(`/repos/${OWNER}/${REPO}/git/commits`,{method:"POST",body:JSON.stringify({message:"Painel: atualizar apps",tree:t.sha,parents:[base]})});
+  if(await branchSha(PANEL_BRANCH))await gh(`/repos/${OWNER}/${REPO}/git/refs/heads/${PANEL_BRANCH}`,{method:"PATCH",body:JSON.stringify({sha:c.sha,force:true})});
+  else await gh(`/repos/${OWNER}/${REPO}/git/refs`,{method:"POST",body:JSON.stringify({ref:"refs/heads/"+PANEL_BRANCH,sha:c.sha})});
+  dirty=false;pending={};drawList();$("conf").close();
+  msg("Enviado! O GitHub está conferindo as mudanças. Se estiver tudo certo, o site atualiza em uns 2 minutos.","ok");
+ }catch(x){msg("Não deu para publicar: "+x.message,"err")}
+ $("c-go").disabled=false;
+};
+
+// ---------- Entrar / configurar ----------
+$("s-go").onclick=async()=>{
+ const tok=$("s-token").value.trim(),p1=$("s-pass").value,p2=$("s-pass2").value;
+ if(!/^(github_pat_|ghp_)[\w]+$/.test(tok))return msg("Cole a chave do GitHub (começa com github_pat_).","err");
+ if(p1.length<10)return msg("A senha precisa ter pelo menos 10 caracteres.","err");
+ if(p1!==p2)return msg("As senhas não são iguais.","err");
+ $("s-go").disabled=true;msg("Conferindo a chave…");
+ try{TOKEN=tok;await checkToken();store.set(KEY,await seal(tok,p1));store.del(FAIL);$("s-token").value=$("s-pass").value=$("s-pass2").value="";
+  await load();show("list");msg("Painel configurado.","ok");poke()}
+ catch(x){TOKEN=null;msg("A chave não funcionou: "+x.message,"err")}
+ $("s-go").disabled=false;
+};
+$("l-go").onclick=async()=>{
+ const left=lockLeft();if(left)return msg(`Muitas tentativas erradas. Espere ${Math.ceil(left/1000)} segundos.`,"err");
+ const box=store.get(KEY);if(!box)return show("setup");
+ $("l-go").disabled=true;msg("Abrindo…");
+ try{TOKEN=await unseal(box,$("l-pass").value)}catch(x){addFail();TOKEN=null;$("l-go").disabled=false;$("l-pass").value="";return msg("Senha errada.","err")}
+ $("l-pass").value="";
+ try{await checkToken();store.del(FAIL);await load();show("list");msg("");poke()}
+ catch(x){TOKEN=null;msg(x.status==401?"A chave do GitHub venceu ou foi apagada. Toque em Configurar de novo.":"Erro: "+x.message,"err")}
+ $("l-go").disabled=false;
+};
+$("l-pass").addEventListener("keydown",e=>{if(e.key=="Enter")$("l-go").click()});
+$("l-reset").onclick=()=>{if($("l-reset").dataset.sure!="1"){$("l-reset").dataset.sure="1";$("l-reset").textContent="Toque de novo para confirmar";return}store.del(KEY);store.del(FAIL);show("setup");msg("")};
+$("sair").onclick=()=>logout("Você saiu.");
+addEventListener("beforeunload",e=>{if(dirty){e.preventDefault();e.returnValue=""}});
+show(store.get(KEY)?"login":"setup");
+}
+</script>
+</body></html>

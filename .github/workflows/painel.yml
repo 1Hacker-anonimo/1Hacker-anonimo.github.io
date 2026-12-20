@@ -1,0 +1,47 @@
+name: Checar e publicar (painel)
+
+on:
+  push:
+    branches: [painel]
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: painel
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+
+      - name: Camada 3 - conferir as mudanças
+        run: node .github/scripts/checar.mjs
+
+      - name: Levar para o site
+        env:
+          SITE: claude/project-thread-gslqod
+          SHA: ${{ github.sha }}
+        run: |
+          git config user.name "Painel GLADIADOR Store"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin "$SITE"
+          git checkout -B site "origin/$SITE"
+          git checkout "$SHA" -- apps.json
+          git checkout "$SHA" -- config.json 2>/dev/null || true
+          git checkout "$SHA" -- img 2>/dev/null || true
+          if git diff --cached --quiet; then echo "Nada mudou"; exit 0; fi
+          git commit -m "Painel: atualizar apps"
+          git push origin "site:$SITE"
+
+      - name: Atualizar o site
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds" || echo "O GitHub vai atualizar sozinho"
