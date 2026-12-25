@@ -3,8 +3,8 @@
   "id": "lyrix",
   "name": "LYRIX",
   "cat": "Música",
-  "ver": "0.14.0",
-  "size": "25 MB",
+  "ver": "0.20.2",
+  "size": "23 MB",
   "android": "Android 8 ou mais novo",
   "c1": "#8c6cff",
   "c2": "#ff4f8b",
@@ -22,7 +22,7 @@
    "Android Auto",
    "Widget"
   ],
-  "download": "https://github.com/1Hacker-anonimo/LYRIX-atualizacoes/releases/download/v0.14.0/LYRIX-0.14.0-code55.apk",
+  "download": "https://github.com/1Hacker-anonimo/LYRIX-atualizacoes/releases/download/v0.20.2/LYRIX-0.20.2-code93.apk",
   "shots": [
    "img/lyrix/foto1-mxw2rgfi.webp",
    "img/lyrix/foto2-mxw2rgfi.webp",
@@ -32,6 +32,6 @@
   "illus": false,
   "featured": true,
   "hidden": false,
-  "news": ""
+  "news": "Toca até 15 músicas sem internet, sem precisar baixar. Mixes dos seus artistas favoritos. Compartilhe playlists e músicas com link curto e capa. Backup refeito."
  }
 ]
