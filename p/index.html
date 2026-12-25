@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Playlist no LYRIX</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; background: #0B0B10; color: #fff;
+    font-family: -apple-system, Roboto, "Segoe UI", sans-serif;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 24px; text-align: center;
+  }
+  .logo { font-size: 30px; font-weight: 800; letter-spacing: 1px;
+    background: linear-gradient(90deg,#8C6CFF,#FF4F8B); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  h1 { font-size: 22px; margin: 18px 0 4px; }
+  p.sub { color: #A9A9B8; margin: 0 0 26px; font-size: 14px; }
+  a.btn { display: block; width: 100%; max-width: 340px; margin: 10px auto; padding: 15px 18px;
+    border-radius: 30px; font-size: 16px; font-weight: 700; text-decoration: none; }
+  a.open { background: linear-gradient(90deg,#8C6CFF,#FF4F8B); color: #fff; }
+  a.get { background: #1F1F28; color: #fff; }
+  .note { color: #80808f; font-size: 12px; margin-top: 22px; max-width: 340px; }
+</style>
+</head>
+<body>
+  <div class="logo">LYRIX</div>
+  <h1 id="name">Playlist no LYRIX</h1>
+  <p class="sub">Toque para abrir esta playlist no app LYRIX.</p>
+  <a class="btn open" id="open" href="#">Abrir no LYRIX</a>
+  <a class="btn get" href="https://github.com/1Hacker-anonimo/LYRIX-atualizacoes/releases/latest">Ainda não tenho o LYRIX</a>
+  <p class="note">Se você já tem o LYRIX, toque em "Abrir no LYRIX" e a playlist entra no app. Se ainda não tem, baixe primeiro e depois volte aqui.</p>
+<script>
+  (function () {
+    var payload = location.hash ? location.hash.substring(1) : "";
+    var params = new URLSearchParams(location.search);
+    var name = params.get("n");
+    if (name) { document.getElementById("name").textContent = name; document.title = name; }
+    var deep = "lyrix://playlist#" + payload;
+    document.getElementById("open").setAttribute("href", deep);
+    if (payload) {
+      // Tenta abrir o app automaticamente.
+      setTimeout(function () { try { location.href = deep; } catch (e) {} }, 350);
+    }
+  })();
+</script>
+</body>
+</html>
